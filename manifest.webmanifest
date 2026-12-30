@@ -1,6 +1,6 @@
 {
   "name": "Polychrome Calculator",
-  "short_name": "Polychrome",
+  "short_name": "Polychrome Calculator",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
