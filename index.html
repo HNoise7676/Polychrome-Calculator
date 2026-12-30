@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polychrome Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f0ff;
+      --muted: #b9afd0;
+      --violet: #a98bff;
+      --gold: #f1d291;
+      --panel: rgba(25, 19, 43, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--ink);
+      font-family: system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 15%, #49376e 0, transparent 38%),
+        radial-gradient(ellipse at 85% 85%, #322445 0, transparent 42%),
+        #100d19;
+    }
+
+    main {
+      width: min(100%, 520px);
+      padding: clamp(24px, 6vw, 44px);
+      border: 1px solid rgba(241, 210, 145, 0.4);
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: 0 24px 80px #0008, inset 0 0 40px #a98bff0b;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 500;
+    }
+
+    .intro,
+    .note {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 26px 0 8px;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #756392;
+      border-radius: 12px;
+      outline: none;
+      background: #100d19;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #f1d29125;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .result {
+      padding: 16px;
+      border: 1px solid #ffffff18;
+      border-radius: 14px;
+      background: #ffffff08;
+    }
+
+    .result span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .result strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Polychrome • Signal Search</div>
+    <h1>Polychrome Calculator</h1>
+    <p class="intro">
+      Count your Polychrome, then see how many tapes and pulls it can become.
+    </p>
+
+    <label for="polychrome">Your Polychrome</label>
+    <input
+      id="polychrome"
+      type="number"
+      min="0"
+      step="1"
+      value="0"
+      inputmode="numeric"
+      placeholder="Enter your count"
+    >
+
+    <section class="results" aria-live="polite">
+      <div class="result">
+        <span>Encrypted Master Tapes / pulls</span>
+        <strong id="tapes">0</strong>
+      </div>
+
+      <div class="result">
+        <span>Polychrome left over</span>
+        <strong id="leftover">0</strong>
+      </div>
+
+      <div class="result wide">
+        <span>Full 90-pull S-Rank guarantees from zero pity</span>
+        <strong id="guarantees">0</strong>
+        <span id="progress">0 pulls toward the next 90-pull guarantee</span>
+      </div>
+    </section>
+
+    <p class="note">
+      Uses 160 Polychrome per pull. The guarantee estimate assumes zero pity;
+      an S-Rank can arrive earlier. This does not predict pull results.
+    </p>
+  </main>
+
+  <script>
+    const input = document.querySelector("#polychrome");
+
+    function update() {
+      const amount = Math.max(0, Math.floor(Number(input.value) || 0));
+      const pulls = Math.floor(amount / 160);
+
+      document.querySelector("#tapes").textContent = pulls;
+      document.querySelector("#leftover").textContent = amount % 160;
+      document.querySelector("#guarantees").textContent = Math.floor(pulls / 90);
+      document.querySelector("#progress").textContent =
+        `${pulls % 90} pulls toward the next 90-pull guarantee`;
+    }
+
+    input.addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>
