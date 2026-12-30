@@ -13,7 +13,6 @@
       color-scheme: dark;
       --ink: #f5f0ff;
       --muted: #b9afd0;
-      --violet: #a98bff;
       --gold: #f1d291;
       --panel: rgba(25, 19, 43, 0.88);
     }
@@ -67,7 +66,7 @@
 
     label {
       display: block;
-      margin: 26px 0 8px;
+      margin: 22px 0 8px;
       font-size: 0.9rem;
     }
 
@@ -91,7 +90,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 22px;
     }
 
     .result {
@@ -131,7 +130,7 @@
     <div class="eyebrow">Polychrome • Signal Search</div>
     <h1>Polychrome Calculator</h1>
     <p class="intro">
-      Count your Polychrome, then see how many tapes and pulls it can become.
+      Enter your Polychrome and tapes to see your total pulls.
     </p>
 
     <label for="polychrome">Your Polychrome</label>
@@ -142,18 +141,34 @@
       step="1"
       value="0"
       inputmode="numeric"
-      placeholder="Enter your count"
+      placeholder="Enter your Polychrome"
+    >
+
+    <label for="ownedTapes">Tapes you already have</label>
+    <input
+      id="ownedTapes"
+      type="number"
+      min="0"
+      step="1"
+      value="0"
+      inputmode="numeric"
+      placeholder="Enter your tape count"
     >
 
     <section class="results" aria-live="polite">
       <div class="result">
-        <span>Encrypted Master Tapes / pulls</span>
-        <strong id="tapes">0</strong>
+        <span>New tapes from Polychrome</span>
+        <strong id="newTapes">0</strong>
       </div>
 
       <div class="result">
         <span>Polychrome left over</span>
         <strong id="leftover">0</strong>
+      </div>
+
+      <div class="result wide">
+        <span>Total tapes / pulls available</span>
+        <strong id="totalTapes">0</strong>
       </div>
 
       <div class="result wide">
@@ -170,20 +185,31 @@
   </main>
 
   <script>
-    const input = document.querySelector("#polychrome");
+    const polychromeInput = document.querySelector("#polychrome");
+    const ownedTapesInput = document.querySelector("#ownedTapes");
 
-    function update() {
-      const amount = Math.max(0, Math.floor(Number(input.value) || 0));
-      const pulls = Math.floor(amount / 160);
-
-      document.querySelector("#tapes").textContent = pulls;
-      document.querySelector("#leftover").textContent = amount % 160;
-      document.querySelector("#guarantees").textContent = Math.floor(pulls / 90);
-      document.querySelector("#progress").textContent =
-        `${pulls % 90} pulls toward the next 90-pull guarantee`;
+    function getWholeNumber(input) {
+      return Math.max(0, Math.floor(Number(input.value) || 0));
     }
 
-    input.addEventListener("input", update);
+    function update() {
+      const polychrome = getWholeNumber(polychromeInput);
+      const ownedTapes = getWholeNumber(ownedTapesInput);
+
+      const newTapes = Math.floor(polychrome / 160);
+      const totalTapes = ownedTapes + newTapes;
+
+      document.querySelector("#newTapes").textContent = newTapes;
+      document.querySelector("#leftover").textContent = polychrome % 160;
+      document.querySelector("#totalTapes").textContent = totalTapes;
+      document.querySelector("#guarantees").textContent =
+        Math.floor(totalTapes / 90);
+      document.querySelector("#progress").textContent =
+        `${totalTapes % 90} pulls toward the next 90-pull guarantee`;
+    }
+
+    polychromeInput.addEventListener("input", update);
+    ownedTapesInput.addEventListener("input", update);
     update();
   </script>
 
